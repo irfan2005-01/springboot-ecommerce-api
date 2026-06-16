@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Developer Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121214;
+            color: #e1e1e6;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4da6ff;
+            border-bottom: 2px solid #29292e;
+            padding-bottom: 10px;
+        }
+        .card {
+            background: #202024;
+            border: 1px solid #29292e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        button {
+            background-color: #4da6ff;
+            color: #121214;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #358ee0;
+        }
+        pre {
+            background-color: #121214;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #29292e;
+            overflow-x: auto;
+            color: #00e676;
+            font-size: 14px;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #29292e;
+            color: #a8a8b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 E-Commerce Backend Management Console</h1>
+    <p>Connected to Live In-Memory H2 Database Engine via Spring Boot REST Endpoints.</p>
+    
+    <div class="card">
+        <h3>1. Product Inventory Pipeline <span class="status">GET /api/products</span></h3>
+        <p>Fetch all current products directly from the repository layer database table:</p>
+        <button onclick="fetchProducts()">Execute GET Request</button>
+        <pre id="products-output">// Click the button to fetch live API data...</pre>
+    </div>
+
+    <div class="card">
+        <h3>2. Active Shopping Cart State <span class="status">GET /api/cart</span></h3>
+        <p>Check active transactional items currently held in the user session cache table:</p>
+        <button onclick="fetchCart()">Execute GET Request</button>
+        <pre id="cart-output">// Click the button to fetch live API data...</pre>
+    </div>
+</div>
+
+<script>
+    function fetchProducts() {
+        fetch('/api/products')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('products-output').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                document.getElementById('products-output').textContent = "Error fetching data: " + err;
+            });
+    }
+
+    function fetchCart() {
+        fetch('/api/cart')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('cart-output').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                document.getElementById('cart-output').textContent = "Error fetching data: " + err;
+            });
+    }
+</script>
+
+</body>
+</html>
